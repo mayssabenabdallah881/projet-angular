@@ -1,0 +1,57 @@
+/* Footer container */
+.app-footer {
+  background-color: #ffffff;
+  color: #2c3e50;
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Top social section */
+.app-footer section.border-bottom {
+  background-color: #f1f7ff;
+}
+
+/* Social icons */
+.app-footer a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.app-footer a:hover {
+  color: #3498db;
+}
+
+/* Headings */
+.app-footer h6 {
+  color: #3498db;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Paragraphs & links */
+.app-footer p,
+.app-footer span {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.app-footer a.text-reset {
+  color: #555;
+}
+
+.app-footer a.text-reset:hover {
+  color: #3498db;
+}
+
+/* Icons */
+.app-footer i {
+  color: #3498db;
+}
+
+/* Copyright section */
+.app-footer .text-center.p-4 {
+  background-color: #f1f7ff !important;
+  font-size: 0.9rem;
+  color: #555;
+}

@@ -1,0 +1,106 @@
+<!-- 🔎 Barre de recherche -->
+<input
+  type="text"
+  class="form-control mb-3"
+  placeholder="Rechercher par titre ou catégorie..."
+  [(ngModel)]="titre"
+/>
+
+<!-- Bouton Ajouter suggestion -->
+<button routerLink="/add-suggestion" class="btn btn-primary mb-3">
+  Ajouter suggestion
+</button>
+
+<!-- ================= FAVORIS ================= -->
+
+<table class="suggestion-table" *ngIf="favorites.length > 0">
+  <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Description</th>
+      <th>Catégorie</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Nombre de likes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of filteredFavorites">
+      <td>{{ p.title }}</td>
+      <td>{{ p.description }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.date }}</td>
+      <td>{{ p.status }}</td>
+      <td>{{ p.nbLikes }}</td>
+      <td>
+
+        <button
+          class="btn btn-primary"
+          [hidden]="p.status === 'refusee'"
+          (click)="like(p)">
+          Like
+        </button>
+
+        <!-- ✅ Correction ici : p.id et routerLink correct -->
+        <button class="btn btn-info"
+                [routerLink]="['/detail', p.id]">
+          Détail
+        </button>
+
+        <button
+          class="btn btn-danger"
+          [hidden]="p.status === 'refusee'"
+          (click)="removeFromFavorites(p)">
+          Remove from favorites
+        </button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ================= LISTE PRINCIPALE ================= -->
+
+<table class="suggestion-table">
+  <thead>
+    <tr>
+      <th>Titre</th>
+      <th>Description</th>
+      <th>Catégorie</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Nombre de likes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of filteredSuggestions">
+      <td>{{ p.title }}</td>
+      <td>{{ p.description }}</td>
+      <td>{{ p.category }}</td>
+      <td>{{ p.date }}</td>
+      <td>{{ p.status }}</td>
+      <td>{{ p.nbLikes }}</td>
+      <td>
+
+        <button
+          class="btn btn-primary"
+          [disabled]="p.status === 'refusee'"
+          (click)="like(p)">
+          Like
+        </button>
+
+        <button
+          class="btn btn-success"
+          [disabled]="p.status === 'refusee'"
+          (click)="addToFavorites(p)">
+          Ajouter aux favoris
+        </button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>

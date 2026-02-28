@@ -1,0 +1,26 @@
+<input type="text" [(ngModel)]="color" placeholder="Search products...">
+<h1 class="page-title" [style.backgroundColor]="color">{{ title }}</h1>
+
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let p of list">
+            <td>{{ p.name }}</td>
+            <td>{{ p.price }} DT</td>
+            <td>{{ p.quantity }}</td>
+            <td>
+                <button class="btn btn-primary" [disabled]="p.quantity === 0" (click)="buy(p)">
+                    Buy
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
